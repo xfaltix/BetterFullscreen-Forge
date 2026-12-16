@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="GPL-3.0"
+issueTrackerURL="https://github.com/Bestsoft101/Better-Fullscreen/issues"
+
+[[mods]]
+modId="fullscreenfix"
+version="2.3.0_01-forge"
+displayName="Better Fullscreen (Forge Port)"
+logoFile="icon.png"
+authors="Bestsoft100 (original mod)"
+displayTest="IGNORE_ALL_VERSION"
+description='''More configurable fullscreen mode. Unofficial Forge port.'''
+
+[[dependencies.fullscreenfix]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.fullscreenfix]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="CLIENT"

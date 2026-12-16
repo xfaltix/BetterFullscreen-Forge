@@ -1,0 +1,63 @@
+// Based on the official example: https://github.com/MinecraftForge/MDKExamples/tree/master/mixins-obfuscation
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.29,8.0)'
+    id 'net.minecraftforge.renamer' version '1.1.8'
+}
+
+version = '2.3.0_01-forge-mc1.20.1'
+group = 'b100'
+base.archivesName = 'BetterFullscreen'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+renamer.enableMixinRefmaps {
+    config "${mod_id}.mixins.json"
+    refMap = "${mod_id}.refmap.json"
+}
+
+// renameJar produces the jar that goes into the mods folder
+renamer.classes(tasks.named('jar', Jar)) {
+    archiveClassifier = ''
+    mappings renamer.mixin.generatedMappings
+}
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    runs {
+        configureEach {
+            workingDir.convention layout.projectDirectory.dir('run')
+            args "--mixin.config=${mod_id}.mixins.json"
+        }
+        register('client')
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:$minecraft_version-$forge_version")
+    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+}
+renamer.mappings(minecraft.dependency.toSrg)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar', Jar) {
+    archiveClassifier = 'dev-do-not-use'
+    manifest {
+        attributes['MixinConfigs'] = "${mod_id}.mixins.json"
+    }
+    from 'LICENSE.txt'
+}
+
+tasks.named('build') {
+    dependsOn 'renameJar'
+}

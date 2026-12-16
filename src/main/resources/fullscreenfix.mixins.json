@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "b100.fullscreenfix.mixin",
+	"plugin": "b100.fullscreenfix.MixinPlugin",
+	"compatibilityLevel": "JAVA_17",
+	"minVersion": "0.8",
+	"refmap": "fullscreenfix.refmap.json",
+	"client": [
+		"KeyboardHandlerMixin",
+		"VideoSettingsScreenMixin",
+		"WindowAccess",
+		"WindowMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
